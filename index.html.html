@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Anniversaire mon bébé d'amour ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff6b81,#ff9ff3);
+    color:white;
+    text-align:center;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+.container{
+    padding:30px 15px;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    margin-bottom:25px;
+    font-size:1.2rem;
+}
+
+.gallery{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.gallery img{
+    width:320px;
+    max-width:90%;
+    border-radius:25px;
+    border:5px solid white;
+    cursor:pointer;
+    transition:.4s;
+    box-shadow:0 0 25px rgba(255,255,255,.4);
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    max-width:700px;
+    margin:20px auto;
+    padding:25px;
+}
+
+#photoMessage{
+    display:none;
+    margin-top:20px;
+    padding:15px;
+    background:rgba(255,255,255,0.2);
+    border-radius:15px;
+    max-width:700px;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:12px;
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#secret,#gift{
+    display:none;
+    margin-top:15px;
+}
+
+#loveCounter{
+    font-size:2rem;
+    margin:15px;
+    font-weight:bold;
+}
+
+.confetti{
+    position:fixed;
+    top:-20px;
+    width:10px;
+    height:10px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎂 Joyeux Anniversaire mon bébé d'amour ❤️</h1>
+
+<p class="subtitle">
+Aujourd'hui est un jour spécial parce que c'est ton anniversaire ✨
+</p>
+
+<div class="gallery">
+
+    <!-- PREMIÈRE PHOTO -->
+    <img src="img/C4014716-B97B-4C81-9E40-F018FDCB388C.jpeg"
+         alt="Nous deux ❤️"
+         id="couplePhoto">
+
+    <!-- DEUXIÈME PHOTO -->
+    <img src="img/yaelle et moi !!.jpeg"
+         alt="Notre souvenir ❤️"
+         id="couplePhoto2">
+
+</div>
+
+<div id="photoMessage"></div>
+
+<div class="card">
+<h2>💖 Notre histoire</h2>
+<br>
+
+<p style="font-size:1.4rem;">
+Nous sommes ensemble depuis <b>86 jours</b> ❤️
+</p>
+
+<br>
+
+<p>
+86 jours de bonheur, de rires, de souvenirs et d'amour.
+Et ce n'est que le début. ❤️
+</p>
+</div>
+
+<div class="card">
+<h2>🎂 Souffle les bougies</h2>
+
+<br>
+
+<button onclick="blowCandles()">
+Souffler ✨
+</button>
+
+<p id="cakeText"></p>
+
+</div>
+
+<div class="card">
+
+<h2>💌 Lettre secrète</h2>
+
+<button onclick="openLetter()">
+Ouvrir
+</button>
+
+<div id="secret">
+
+<br>
+
+Joyeux anniversaire mon amour ❤️
+
+<br><br>
+
+Merci pour tous les moments incroyables que nous partageons ensemble.
+
+Tu es une personne extraordinaire et je suis tellement heureux de t'avoir dans ma vie.
+
+Je t'aime plus que tu ne peux l'imaginer ❤️
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>❤️ Compteur de Je t'aime</h2>
+
+<div id="loveCounter">0</div>
+
+<button onclick="addLove()">
+Je t'aime +
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>💕 Pluie de cœurs</h2>
+
+<button onclick="heartRain()">
+Faire tomber des cœurs ❤️
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>🎁 Cadeau Mystère</h2>
+
+<button onclick="openGift()">
+Ouvrir le cadeau
+</button>
+
+<div id="gift">
+
+<br>
+
+🌹 Bon pour :
+
+<br><br>
+
+❤️ Des câlins illimités<br>
+❤️ Des bisous illimités<br>
+❤️ Une sortie au Futuroscope<br>
+❤️ Tout mon amour
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🎆 Grand Final</h2>
+
+<button onclick="finale()">
+Clique à la fin ❤️
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let love = 0;
+
+/* PHOTO 1 */
+
+document.getElementById("couplePhoto").addEventListener("click",()=>{
+
+document.getElementById("photoMessage").innerHTML = `
+❤️ Mon cœur ❤️<br><br>
+
+Merci pour ces 86 jours incroyables passés à tes côtés.
+
+Chaque jour avec toi est un cadeau et chaque souvenir avec toi est précieux.
+
+Tu rends ma vie plus belle simplement en étant toi.
+
+Joyeux anniversaire mon amour ❤️
+`;
+
+document.getElementById("photoMessage").style.display = "block";
+
+createConfetti(150);
+
+});
+
+/* PHOTO 2 */
+
+document.getElementById("couplePhoto2").addEventListener("click",()=>{
+
+document.getElementById("photoMessage").innerHTML = `
+📸 Notre premiere photo ❤️<br><br>
+
+Chaque photo avec toi me rappelle à quel point j'ai de la chance.
+
+J'espère qu'on en fera encore pleins ensemble.
+
+Je t'aime ❤️
+`;
+
+document.getElementById("photoMessage").style.display = "block";
+
+createConfetti(150);
+
+});
+
+function addLove(){
+
+love++;
+
+document.getElementById("loveCounter").innerText = love;
+
+if(love % 10 === 0){
+createConfetti(50);
+}
+
+}
+
+function openLetter(){
+
+document.getElementById("secret").style.display = "block";
+
+createConfetti(80);
+
+}
+
+function openGift(){
+
+document.getElementById("gift").style.display = "block";
+
+createConfetti(120);
+
+}
+
+function blowCandles(){
+
+document.getElementById("cakeText").innerHTML =
+"✨ Les bougies sont soufflées ! Fais un vœu ❤️";
+
+createConfetti(100);
+
+}
+
+function heartRain(){
+
+for(let i=0;i<50;i++){
+
+const heart = document.createElement("div");
+
+heart.innerHTML = "❤️";
+
+heart.style.position = "fixed";
+heart.style.left = Math.random()*100+"vw";
+heart.style.top = "-50px";
+heart.style.fontSize = "30px";
+
+document.body.appendChild(heart);
+
+let pos = -50;
+
+const fall = setInterval(()=>{
+
+pos += 5;
+heart.style.top = pos+"px";
+
+if(pos > window.innerHeight){
+clearInterval(fall);
+heart.remove();
+}
+
+},20);
+
+}
+
+}
+
+function finale(){
+
+createConfetti(500);
+
+document.body.innerHTML = `
+
+<div style="
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+">
+
+<h1 style="font-size:4rem;">
+❤️ Joyeux Anniversaire mon bébé ❤️
+</h1>
+
+<h2>
+Merci pour ces 86 jours magnifiques ❤️
+</h2>
+
+<p style="font-size:1.5rem;margin-top:20px;">
+Je t'aime plus que tout.
+</p>
+
+</div>
+
+`;
+
+}
+
+function createConfetti(amount){
+
+const colors = [
+"#ff4757",
+"#ff6b81",
+"#ffffff",
+"#ffd32a",
+"#70a1ff"
+];
+
+for(let i=0;i<amount;i++){
+
+const confetti = document.createElement("div");
+
+confetti.classList.add("confetti");
+
+confetti.style.left = Math.random()*100+"vw";
+
+confetti.style.background =
+colors[Math.floor(Math.random()*colors.length)];
+
+confetti.style.animationDuration =
+(Math.random()*3+2)+"s";
+
+document.body.appendChild(confetti);
+
+setTimeout(()=>{
+confetti.remove();
+},5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+```
